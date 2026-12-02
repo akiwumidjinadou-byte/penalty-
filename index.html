@@ -7,7 +7,6 @@
   <meta name="description" content="Penalty Challenge : tire des penalties, choisis ton pays et défie tes amis.">
   <title>Penalty Challenge — Défis par pays</title>
   <link rel="manifest" href="./manifest.json">
-  <meta name="monetag" content="2380f757a04e86de49d090a45b29da55">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8416105412735451"
      crossorigin="anonymous"></script>
   <link rel="icon" type="image/png" href="./icon-192.png">
@@ -183,8 +182,7 @@
     <section id="leaderSection" class="hidden">
       <div id="leaderboard"></div>
       <button class="btn ghost" id="clearBoardBtn" type="button">Effacer mon classement local</button>
-      <p class="small-note">Ce classement est enregistré uniquement sur cet appareil. Le classement de la semaine, avec tous les joueurs, est dans « Badges et amis ».</p>
-      <button class="btn primary" id="openWeekBtn" type="button" style="width:100%">🏆 Voir le classement de la semaine</button>
+      <p class="small-note">Ce classement est enregistré uniquement sur cet appareil. Le classement mondial nécessitera une base de données, par exemple Firebase.</p>
     </section>
 
     <section id="challengeSection" class="hidden">
@@ -201,7 +199,7 @@
         <p>1. Choisis ton pays et ton niveau.<br>2. Choisis un des 6 coins du but et appuie quand la barre est dans le vert : trop faible, le gardien l’arrête ; trop fort, ça part au-dessus !<br>3. Marque un maximum de buts sur 5 tirs.<br>4. Chaque but rapporte des pièces : utilise-les pour débloquer de nouveaux décors.<br>5. Partage ton score et défie tes amis avec un lien.</p>
         <h2 style="font-size:16px;margin:12px 0 6px">Confidentialité</h2>
         <p>Penalty Challenge ne crée aucun compte. Ton pseudo, ton record et ton classement sont enregistrés uniquement sur ton appareil (stockage local du navigateur). Nous ne les envoyons à aucun serveur. Quand tu partages un défi, le score et le nom figurent dans le lien que tu envoies. Tu peux effacer tes données à tout moment depuis l’onglet Classement ou en vidant les données du navigateur.</p>
-        <p><b>Publicité.</b> Ce site peut afficher des publicités fournies par Monetag et Google AdSense. Ces régies et leurs partenaires peuvent utiliser des cookies ou des identifiants publicitaires pour afficher des annonces, personnalisées ou non selon tes choix et ta région. Tu peux gérer tes préférences sur <a href="https://adssettings.google.com" style="color:#60a5fa">adssettings.google.com</a>. Nous ne recevons pas tes données personnelles via ces annonces.</p>
+        <p><b>Publicité.</b> Ce site peut afficher des publicités fournies par des partenaires publicitaires tiers et Google AdSense. Ces services et leurs partenaires peuvent utiliser des cookies ou des identifiants publicitaires pour afficher des annonces, personnalisées ou non selon tes choix et ta région. Tu peux gérer tes préférences sur <a href="https://adssettings.google.com" style="color:#60a5fa">adssettings.google.com</a>. Nous ne recevons pas tes données personnelles via ces annonces.</p>
         <p><b>Invitations.</b> Si tu invites des amis, un identifiant anonyme (sans nom ni e-mail) est enregistré sur notre serveur pour compter les invitations. Elles ne sont comptées que lorsque tu es connecté à internet. Si tu choisis un pseudo pour le concours de la semaine, il est enregistré sur notre serveur et visible par les autres joueurs.</p>
         <h2 style="font-size:16px;margin:12px 0 6px">Contact</h2>
         <p>Une question, une idée ou un bug ? Écris-nous : <a href="mailto:wahibdjinadou7@gmail.com" style="color:#60a5fa">wahibdjinadou7@gmail.com</a></p>
@@ -209,8 +207,9 @@
     </section>
   </main>
 
-  <script>(function(s){s.dataset.zone='12305516',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-  <script>(function(s){s.dataset.zone='12305519',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <script data-cfasync="false" src="https://abscloud.org/1/068b9bc8f69b6b275ce6510f59c986bf"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/2306176b034b87e41e640715de603c23"></script>
+  <script data-cfasync="false" src="https://araplhn.org/4/2291ce37956b854c7af87a5929e252e8"></script>
   <script>
     'use strict';
 
@@ -989,32 +988,10 @@ function joinIfNeeded() {
 function onGameFinished() { lsSet('played', '1'); joinIfNeeded(); refreshFriends(); }
 window.addEventListener('online', () => { joinIfNeeded(); refreshFriends(); });
 
-function submitScore(v, lvl) {
-  if (!(v >= 1)) { lsSet('lastsend', JSON.stringify({ v: 0, ok: false, why: 'zero' })); return; }
-  lsSet('pending', JSON.stringify({ v: Math.floor(v), lvl: lvl || 0 }));
-  sendPending();
+function submitScore(v) {
+  if (!isOnline() || !(v >= 1)) return;
+  fetch('/api/score', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pid: pid, game: 'penalty', value: Math.floor(v) }) }).catch(() => {});
 }
-function sendPending() {
-  let p = null; try { p = JSON.parse(lsGet('pending', 'null')); } catch (e) {}
-  if (!p) return;
-  if (!isOnline()) { lsSet('lastsend', JSON.stringify({ v: p.v, ok: false, why: 'offline' })); return; }
-  fetch('/api/score', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pid: pid, game: 'penalty', value: p.v, lvl: p.lvl }) })
-    .then(r => r.json())
-    .then(j => {
-      if (j && (j.ok || j.reason === 'closed' || j.reason === 'implausible')) lsSet('pending', 'null');
-      lsSet('lastsend', JSON.stringify({ v: p.v, ok: !!(j && j.ok), why: (j && j.reason) || '' }));
-    })
-    .catch(() => { lsSet('lastsend', JSON.stringify({ v: p.v, ok: false, why: 'network' })); });
-}
-function sentLine() {
-  let s = null; try { s = JSON.parse(lsGet('lastsend', 'null')); } catch (e) {}
-  if (!s) return 'Aucun score envoyé depuis cet appareil.';
-  if (s.why === 'zero') return 'Dernière partie : 0 point, donc non classée.';
-  if (s.ok) return '📤 Dernier score envoyé : ' + s.v + ' ✔';
-  return '📤 Dernier score NON envoyé (' + s.v + ') : ' + ({ offline: 'pas de connexion', network: 'erreur réseau', closed: 'concours terminé', implausible: 'score refusé' }[s.why] || 'réessaie') + '.';
-}
-window.addEventListener('online', sendPending);
-sendPending();
 async function loadContest() {
   const o = badgeOverlay; if (!o) return;
   const box = o.querySelector('#ct'); if (!box) return;
@@ -1030,27 +1007,19 @@ async function loadContest() {
       '<div style="font-size:12px;opacity:.85;margin-bottom:4px">Du lundi ' + b.start + ' au dimanche ' + b.end + ' à 14 h (heure du Bénin) · Prix : ' + nm(c.prize || 'annoncé bientôt') + '</div><div id="ctd" style="font-size:14px;font-weight:900;margin-bottom:8px"></div>' +
       (b.top.length ? '<ol style="margin:0 0 8px 18px;padding:0;font-size:14px">' + b.top.map(t => '<li>' + nm(t.name) + ' · <b>' + t.n + '</b> ami' + (t.n > 1 ? 's' : '') + '</li>').join('') + '</ol>' : '<div style="font-size:13px;opacity:.85;margin-bottom:6px">Personne n’est encore classé : invite un ami pour ouvrir le classement.</div>') +
       '<div style="font-size:13px;margin-bottom:8px">Toi : <b>' + b.me.n + '</b> ami' + (b.me.n > 1 ? 's' : '') + ' cette semaine' + (b.me.n > 0 ? ' · rang <b>' + b.me.rank + '</b>' : '') + '</div>' +
-      '<div style="font-weight:900;margin:12px 0 6px">🎯 Meilleurs buteurs de la semaine</div>' + (sc && sc.top.length ? '<ol style="margin:0 0 8px 18px;padding:0;font-size:14px">' + sc.top.map(t => '<li>' + nm(t.name) + ' · <b>' + t.v + '</b> pt(s)' + (t.lvl ? ' · niv. ' + t.lvl : '') + '</li>').join('') + '</ol><div style="font-size:13px;margin-bottom:8px">Toi : <b>' + sc.me.v + '</b> · ' + (sc.me.v > 0 ? 'rang <b>' + sc.me.rank + '</b>' : 'pas encore classé') + '</div>' : '<div style="font-size:13px;opacity:.85;margin-bottom:8px">Aucun score cette semaine : sois le premier !</div>') + '<div style="font-size:12px;opacity:.85;margin-bottom:8px">' + sentLine() + '</div>' + '<input id="ctn" maxlength="14" placeholder="Ton pseudo public (3 à 14 caractères)" value="' + nm(b.myname || '') + '" style="width:100%;padding:10px;border-radius:8px;border:1px solid #8886;background:transparent;color:inherit;margin-bottom:6px;box-sizing:border-box">' +
+      '<div style="font-weight:900;margin:12px 0 6px">🎯 Meilleurs buteurs de la semaine</div>' + (sc && sc.top.length ? '<ol style="margin:0 0 8px 18px;padding:0;font-size:14px">' + sc.top.map(t => '<li>' + nm(t.name) + ' · <b>' + t.v + '</b> pt(s)</li>').join('') + '</ol><div style="font-size:13px;margin-bottom:8px">Toi : <b>' + sc.me.v + '</b> · ' + (sc.me.v > 0 ? 'rang <b>' + sc.me.rank + '</b>' : 'pas encore classé') + '</div>' : '<div style="font-size:13px;opacity:.85;margin-bottom:8px">Aucun score cette semaine : sois le premier !</div>') + '<input id="ctn" maxlength="14" placeholder="Ton pseudo public (3 à 14 caractères)" value="' + nm(b.myname || '') + '" style="width:100%;padding:10px;border-radius:8px;border:1px solid #8886;background:transparent;color:inherit;margin-bottom:6px;box-sizing:border-box">' +
       '<button id="cts" class="btn primary" type="button">Enregistrer mon pseudo</button>' +
-      '<button id="ctp" class="btn ghost" type="button" style="margin-top:8px">📜 Palmarès des semaines passées</button><div id="ctpb" style="font-size:13px;margin-top:6px"></div>' + '<details style="font-size:12px;margin-top:8px"><summary>Règles du concours</summary><p>1. Un ami compte quand il termine sa première partie en ligne avec ton lien.<br>• Penalty : chaque but vaut 1 point en Facile, 2 en Normal et 3 en Difficile. Le niveau est enregistré avec ton score.<br>2. Le concours va du lundi 00 h au dimanche 14 h (heure du Bénin). Après, plus aucun score ni invitation n’est compté et le classement est figé. Il repart à zéro le lundi.<br>3. Égalité : le premier à avoir atteint le score est classé devant. En cas d’égalité parfaite, une manche décisive ou un tirage au sort est organisé dans le groupe WhatsApp.<br>4. Les faux comptes sont retirés du classement.<br>5. Le prix est annoncé par l’organisateur et peut changer : aucune somme n’est garantie.<br>6. Participation gratuite, sans obligation d’achat. Ton pseudo est visible par tous les joueurs.</p></details>';
+      '<details style="font-size:12px;margin-top:8px"><summary>Règles du concours</summary><p>1. Un ami compte quand il termine sa première partie en ligne avec ton lien.<br>• Penalty : chaque but vaut 1 point en Facile, 2 en Normal et 3 en Difficile. Le niveau est enregistré avec ton score.<br>2. Le concours va du lundi 00 h au dimanche 14 h (heure du Bénin). Après, plus aucun score ni invitation n’est compté et le classement est figé. Il repart à zéro le lundi.<br>3. Égalité : le premier à avoir atteint le score est classé devant. En cas d’égalité parfaite, une manche décisive ou un tirage au sort est organisé dans le groupe WhatsApp.<br>4. Les faux comptes sont retirés du classement.<br>5. Le prix est annoncé par l’organisateur et peut changer : aucune somme n’est garantie.<br>6. Participation gratuite, sans obligation d’achat. Ton pseudo est visible par tous les joueurs.</p></details>';
     const off = b.now - Date.now();
     const fmt = ms => { const m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60); return (d ? d + ' j ' : '') + h + ' h ' + (m % 60) + ' min'; };
     const tick = () => { const el = box.querySelector('#ctd'); if (!el) { clearInterval(box._t); return; } const ms = b.deadline - (Date.now() + off); el.textContent = ms > 0 ? '⏳ Fin du concours dans ' + fmt(ms) : '🏁 Concours terminé : le classement final est figé.'; };
     clearInterval(box._t); tick(); box._t = setInterval(tick, 30000);
-    box.querySelector('#ctp').onclick = async function () {
-      const out = box.querySelector('#ctpb'); out.textContent = 'Chargement…';
-      try {
-        const r = await fetch('/api/palmares?game=penalty', { cache: 'no-store' });
-        const j = await r.json();
-        out.innerHTML = j.weeks && j.weeks.length ? j.weeks.map(w => '<div style="margin:6px 0"><b>Semaine du ' + w.start + ' au ' + w.end + '</b><br>' + w.top.map((t, i) => ['🥇', '🥈', '🥉'][i] + ' ' + nm(t.name) + ' · ' + t.v + ' pt(s)' + (t.lvl ? ' (niv. ' + t.lvl + ')' : '')).join('<br>') + '</div>').join('') : 'Aucune semaine terminée pour le moment.';
-      } catch (e) { out.textContent = 'Palmarès indisponible pour le moment.'; }
-    };
     box.querySelector('#cts').onclick = async function () {
       const v = box.querySelector('#ctn').value.trim();
       try {
         const r = await fetch('/api/name', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pid: pid, name: v }) });
         const j = await r.json();
-        this.textContent = j.ok ? '✅ Enregistré' : (j.reason === 'taken' ? 'Pseudo déjà pris : choisis-en un autre' : 'Pseudo refusé (lettres, chiffres, espace, - _ .)');
+        this.textContent = j.ok ? '✅ Enregistré' : 'Pseudo refusé (lettres, chiffres, espace, - _ .)';
       } catch (e) { this.textContent = 'Erreur, réessaie'; }
     };
   } catch (e) { box.innerHTML = '<div style="margin-top:14px;font-size:13px">⚠️ Classement indisponible pour le moment (le serveur ne répond pas).</div>'; }
@@ -1102,7 +1071,7 @@ function openBadges() {
   if (badgeOverlay) return;
   const o = document.createElement('div');
   o.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9999;display:flex;align-items:center;justify-content:center;padding:14px';
-  o.innerHTML = '<div style="background:#16233c;color:#eef2ff;border-radius:18px;padding:16px;max-width:380px;width:100%;max-height:90vh;overflow:auto"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h2 style="margin:0;font-size:20px">🏅 Badges et amis</h2><button id="bdX" class="' + BTN_G + ' small" type="button">✕</button></div><div id="ct"></div><div class="bd"></div></div>';
+  o.innerHTML = '<div style="background:#16233c;color:#eef2ff;border-radius:18px;padding:16px;max-width:380px;width:100%;max-height:90vh;overflow:auto"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h2 style="margin:0;font-size:20px">🏅 Badges et amis</h2><button id="bdX" class="' + BTN_G + ' small" type="button">✕</button></div><div class="bd"></div><div id="ct"></div></div>';
   document.body.appendChild(o); badgeOverlay = o;
   const close = () => { o.remove(); badgeOverlay = null; };
   o.addEventListener('click', e => { if (e.target === o) close(); });
@@ -1110,7 +1079,6 @@ function openBadges() {
   renderBadges(); refreshFriends(); loadContest();
 }
 document.getElementById('badgesBtn').addEventListener('click', openBadges);
-const _ow = document.getElementById('openWeekBtn'); if (_ow) _ow.addEventListener('click', openBadges);
 const _ib = document.getElementById('inviteBtn'); if (_ib) _ib.addEventListener('click', doInvite);
 checkBadges(); joinIfNeeded(); refreshFriends(); mainTimer();
     if ('serviceWorker' in navigator) {
