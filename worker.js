@@ -14,6 +14,7 @@ function init(env) {
       env.DB.prepare('CREATE TABLE IF NOT EXISTS joins (pid TEXT PRIMARY KEY, ref TEXT, ts INTEGER)'),
       env.DB.prepare('CREATE TABLE IF NOT EXISTS ipref (k TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0)'),
       env.DB.prepare('CREATE TABLE IF NOT EXISTS names (pid TEXT PRIMARY KEY, name TEXT)'),
+      env.DB.prepare('CREATE TABLE IF NOT EXISTS profiles (pid TEXT PRIMARY KEY, avatar TEXT, first TEXT, last TEXT, show INTEGER NOT NULL DEFAULT 0)'),
       env.DB.prepare('CREATE UNIQUE INDEX IF NOT EXISTS names_lower ON names (lower(name))'),
       env.DB.prepare('CREATE INDEX IF NOT EXISTS joins_ref_ts ON joins (ref, ts)'),
       env.DB.prepare('CREATE TABLE IF NOT EXISTS scores3 (game TEXT, week INTEGER, pid TEXT, best INTEGER NOT NULL DEFAULT 0, total INTEGER NOT NULL DEFAULT 0, n INTEGER NOT NULL DEFAULT 0, ts INTEGER NOT NULL DEFAULT 0, last INTEGER NOT NULL DEFAULT 0, lvl INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (game, week, pid))')
@@ -32,6 +33,7 @@ function weekRange() {
   const a = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - day) - WAT; // lundi 00 h (Bénin)
   return [a, a + 6 * 86400000 + 14 * 3600000, a + 7 * 86400000]; // début, fin du concours (dimanche 14 h), fin de semaine
 }
+const AVS = ['⚽','🦁','🐯','🦊','🐸','🦅','🐬','🦄','🔥','👑','🚀','🌟'];
 const CAPS = { penalty: 15, cosmic: 1000000, enquete: 1 };
 const METRIC = { penalty: 'total', cosmic: 'best', enquete: 'total' };
 const iso = t => new Date(t + WAT).toISOString().slice(0, 10);
@@ -50,6 +52,20 @@ export default {
           return json({ count: 0 });
         }
         return json({ count: row.count });
+      }
+      if (url.pathname === '/api/profile' && req.method === 'POST') {
+        let b; try { b = await req.json(); } catch (e) { return json({ ok: false }, 400); }
+        const pid = String(b.pid || '').toUpperCase();
+        const name = String(b.name || '').trim();
+        const av = String(b.avatar || '');
+        const first = String(b.first || '').trim(), last = String(b.last || '').trim();
+        const NAME_RE = /^[\p{L}\p{N} _.\-]{3,14}$/u, PART_RE = /^[\p{L} '\-]{0,20}$/u;
+        if (!ID.test(pid) || !NAME_RE.test(name) || !AVS.includes(av) || !PART_RE.test(first) || !PART_RE.test(last)) return json({ ok: false, reason: 'invalid' });
+        try {
+          await env.DB.prepare('INSERT INTO names (pid, name) VALUES (?, ?) ON CONFLICT(pid) DO UPDATE SET name = excluded.name').bind(pid, name).run();
+        } catch (e) { return json({ ok: false, reason: 'taken' }); }
+        await env.DB.prepare('INSERT INTO profiles (pid, avatar, first, last, show) VALUES (?, ?, ?, ?, ?) ON CONFLICT(pid) DO UPDATE SET avatar = excluded.avatar, first = excluded.first, last = excluded.last, show = excluded.show').bind(pid, av, first, last, b.show ? 1 : 0).run();
+        return json({ ok: true });
       }
       if (url.pathname === '/api/time' && req.method === 'GET') {
         const dl = weekRange()[1];
@@ -165,6 +181,11 @@ export default {
           (q.results || []).forEach(r => { nm[r.pid] = r.name; });
         }
         const mine = await env.DB.prepare('SELECT ' + col + ' AS v, ts FROM scores3 WHERE game = ? AND week = ? AND pid = ?').bind(game, a, pid).first();
+        const pf = {};
+        if (ids.length) {
+          const pr = await env.DB.prepare('SELECT pid, avatar, first, last, show FROM profiles WHERE pid IN (' + ids.map(() => '?').join(',') + ')').bind(...ids).all();
+          (pr.results || []).forEach(r => { pf[r.pid] = r; });
+        }
         const mv = mine ? mine.v : 0;
         let rank = 0;
         if (mv > 0) {
@@ -173,7 +194,7 @@ export default {
         }
         return json({
           metric: METRIC[game], deadline: dl, now: Date.now(), closed: Date.now() >= dl,
-          top: rows.map(r => ({ name: nm[r.pid] || ('Joueur ' + r.pid.slice(0, 4)), v: r.v, lvl: r.lvl })),
+          top: rows.map(r => ({ name: nm[r.pid] || ('Joueur ' + r.pid.slice(0, 4)), v: r.v, lvl: r.lvl, av: pf[r.pid] ? pf[r.pid].avatar : '', real: (pf[r.pid] && pf[r.pid].show) ? ((pf[r.pid].first || '') + ' ' + (pf[r.pid].last || '')).trim() : '' })),
           me: { v: mv, rank: rank }
         });
       }
