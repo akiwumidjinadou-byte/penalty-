@@ -7,6 +7,7 @@
   <meta name="description" content="Penalty Challenge : tire des penalties, choisis ton pays et défie tes amis.">
   <title>Penalty Challenge — Défis par pays</title>
   <link rel="manifest" href="./manifest.json">
+  <meta name="monetag" content="2380f757a04e86de49d090a45b29da55">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8416105412735451"
      crossorigin="anonymous"></script>
   <link rel="icon" type="image/png" href="./icon-192.png">
@@ -34,19 +35,33 @@
     .goal{position:absolute;top:24px;left:50%;transform:translateX(-50%);width:min(260px,78%);height:120px;border:6px solid #fff;border-bottom:none;border-radius:8px 8px 0 0;z-index:3}
     .net{position:absolute;top:30px;left:50%;transform:translateX(-50%);width:min(248px,74%);height:110px;background:repeating-linear-gradient(90deg,#ffffff30 0 2px,transparent 2px 14px),repeating-linear-gradient(#ffffff30 0 2px,transparent 2px 14px);z-index:2}
     .keeper{position:absolute;top:92px;left:50%;width:70px;height:92px;transform:translateX(-50%);transition:left .2s cubic-bezier(.2,.8,.2,1),transform .2s,top .2s;z-index:4}
-    .keeper .head{width:24px;height:24px;background:#f0c27b;border-radius:50%;margin:0 auto}
-    .keeper .body{width:42px;height:44px;background:var(--kit,#e11d48);border-radius:10px;margin:-4px auto 0}
-    .keeper .arm{position:absolute;top:22px;width:16px;height:34px;background:var(--kit,#e11d48);border-radius:8px}
-    .keeper .arm.left{left:-4px;transform:rotate(18deg)}
-    .keeper .arm.right{right:-4px;transform:rotate(-18deg)}
-    .keeper .glove{position:absolute;bottom:-4px;width:18px;height:16px;background:#fff;border-radius:6px}
-    .keeper .arm.left .glove{left:-2px}
-    .keeper .arm.right .glove{right:-2px}
-    .keeper .legs{display:flex;justify-content:center;gap:8px;margin-top:-2px}
-    .keeper .leg{width:12px;height:24px;background:#111827;border-radius:5px}
-    .keeper.dive-left{transform:translateX(-50%) rotate(-22deg)}
-    .keeper.dive-right{transform:translateX(-50%) rotate(22deg)}
-    .keeper.dive-center{transform:translateX(-50%) scale(1.08)}
+    .keeper .kshadow{position:absolute;left:50%;bottom:-8px;width:58px;height:10px;border-radius:50%;background:rgba(0,0,0,.38);transform:translateX(-50%);filter:blur(2px)}
+    .keeper .head{position:relative;width:24px;height:24px;background:var(--skin,#c68642);border-radius:50%;margin:0 auto;z-index:2}
+    .keeper .hair{position:absolute;top:-2px;left:1px;right:1px;height:11px;border-radius:12px 12px 4px 4px;background:#1f1a17}
+    .keeper .eye{position:absolute;top:11px;width:3px;height:3px;border-radius:50%;background:#111}
+    .keeper .eye.l{left:7px}.keeper .eye.r{right:7px}
+    .keeper .body{position:relative;width:44px;height:42px;background:linear-gradient(90deg,var(--kit,#e11d48),var(--kit2,var(--kit,#e11d48)));border-radius:10px 10px 6px 6px;margin:-4px auto 0;z-index:1;box-shadow:inset 0 -6px 0 rgba(0,0,0,.14)}
+    .keeper .body::before{content:'';position:absolute;top:0;left:50%;width:14px;height:6px;margin-left:-7px;background:var(--collar,#fff);border-radius:0 0 8px 8px;opacity:.9}
+    .keeper .num{position:absolute;left:0;right:0;top:13px;text-align:center;font-weight:900;font-size:17px;color:var(--numc,#fff);line-height:1}
+    .keeper .arm{position:absolute;top:22px;width:15px;height:34px;background:var(--kit,#e11d48);border-radius:8px;transform-origin:50% 8%;transition:transform .2s;z-index:3}
+    .keeper .arm.left{left:-3px;transform:rotate(18deg)}
+    .keeper .arm.right{right:-3px;transform:rotate(-18deg)}
+    .keeper .glove{position:absolute;bottom:-7px;left:50%;width:21px;height:19px;margin-left:-10px;background:var(--glove,#a3e635);border-radius:8px;border:2px solid rgba(0,0,0,.25)}
+    .keeper .shorts{width:40px;height:14px;background:var(--short,#111827);border-radius:4px 4px 8px 8px;margin:-2px auto 0}
+    .keeper .legs{display:flex;justify-content:center;gap:8px}
+    .keeper .leg{width:12px;height:22px;background:var(--sock,var(--kit,#e11d48));border-radius:5px 5px 3px 3px;border-bottom:5px solid #111827}
+    .keeper:not(.dive-left):not(.dive-right):not(.dive-center) .body{animation:kbreath 1.1s ease-in-out infinite}
+    @keyframes kbreath{50%{transform:translateY(2px)}}
+    .keeper.dive-left{transform:translateX(-50%) rotate(-24deg)}
+    .keeper.dive-right{transform:translateX(-50%) rotate(24deg)}
+    .keeper.dive-center{transform:translateX(-50%) scale(1.1)}
+    .keeper.dive-left .arm.left{transform:rotate(-150deg)}.keeper.dive-left .arm.right{transform:rotate(-110deg)}
+    .keeper.dive-right .arm.right{transform:rotate(150deg)}.keeper.dive-right .arm.left{transform:rotate(110deg)}
+    .keeper.dive-center .arm.left{transform:rotate(-160deg)}.keeper.dive-center .arm.right{transform:rotate(160deg)}
+    .fieldTag{position:absolute;top:8px;left:10px;right:10px;display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:#fff;text-shadow:0 1px 4px #000;z-index:6;pointer-events:none}
+    .flagsRow{position:absolute;top:42px;left:0;right:0;display:flex;justify-content:space-around;z-index:2;pointer-events:none}
+    .flagsRow span{font-size:18px;animation:wave 1.4s ease-in-out infinite}
+    @keyframes wave{50%{transform:translateY(-4px) rotate(8deg)}}
     .ball{position:absolute;bottom:26px;left:50%;width:36px;height:36px;border-radius:50%;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;font-weight:900;transform:translateX(-50%);transition:all .38s cubic-bezier(.2,.8,.2,1);z-index:5}
     .zones{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
     button.zone{padding:14px 6px;border:0;border-radius:12px;background:#22314f;color:#fff;font-weight:800;cursor:pointer}
@@ -95,7 +110,7 @@
     <h1>⚽ Penalty Challenge</h1>
     <p class="sub">Choisis un pays, un niveau et défie tes amis !</p>
     <button class="btn primary" id="installBtn" type="button" style="width:100%;margin-bottom:10px">📲 Installer l’app</button>
-    <div class="themeBar"><button class="change" id="badgesBtn" type="button" style="margin-left:0">🏅 Badges et amis</button><button class="change" id="inviteBtn" type="button">📤 Inviter</button></div>
+    <div class="themeBar"><button class="change" id="badgesBtn" type="button" style="margin-left:0">🏅 Badges et amis</button><button class="change" id="rankBtn" type="button" class="change">🏆 Classement</button><button id="inviteBtn" type="button">📤 Inviter</button></div>
     <div class="themeBar"><span id="netBadge" style="font-size:12px;font-weight:800"></span><button class="change" id="giftBtn" type="button">🎁 Cadeau du jour</button></div>
     <div id="ctMain" style="text-align:center;font-weight:800;font-size:13px;margin:-4px 0 10px;color:#facc15"></div>
     <div id="challengeBanner" class="hidden" style="background:#7c2d12;border-radius:12px;padding:9px;margin-bottom:10px;font-weight:700;font-size:13px"></div>
@@ -134,16 +149,20 @@
       <div class="field" id="field">
         <div class="sky" id="sky"></div>
         <div class="crowd" id="crowd"></div>
+        <div class="flagsRow" id="flagsRow"></div>
+        <div class="fieldTag" id="fieldTag"></div>
         <div class="fx" id="fx"></div>
         <div class="stadium" id="stadium"></div>
         <div class="lines"></div>
         <div class="goal"></div>
         <div class="net"></div>
         <div class="keeper" id="keeper" aria-label="Gardien">
-          <div class="head"></div>
-          <div class="body"></div>
+          <div class="kshadow"></div>
+          <div class="head"><i class="hair"></i><i class="eye l"></i><i class="eye r"></i></div>
+          <div class="body"><span class="num">1</span></div>
           <div class="arm left"><div class="glove"></div></div>
           <div class="arm right"><div class="glove"></div></div>
+          <div class="shorts"></div>
           <div class="legs"><div class="leg"></div><div class="leg"></div></div>
         </div>
         <div class="ball" id="ball">⚽</div>
@@ -182,7 +201,8 @@
     <section id="leaderSection" class="hidden">
       <div id="leaderboard"></div>
       <button class="btn ghost" id="clearBoardBtn" type="button">Effacer mon classement local</button>
-      <p class="small-note">Ce classement est enregistré uniquement sur cet appareil. Le classement mondial nécessitera une base de données, par exemple Firebase.</p>
+      <p class="small-note">Ce classement est enregistré uniquement sur cet appareil. Le classement de la semaine, avec tous les joueurs, est dans « Badges et amis ».</p>
+      <button class="btn primary" id="openWeekBtn" type="button" style="width:100%">🏆 Voir le classement de la semaine</button>
     </section>
 
     <section id="challengeSection" class="hidden">
@@ -199,8 +219,11 @@
         <p>1. Choisis ton pays et ton niveau.<br>2. Choisis un des 6 coins du but et appuie quand la barre est dans le vert : trop faible, le gardien l’arrête ; trop fort, ça part au-dessus !<br>3. Marque un maximum de buts sur 5 tirs.<br>4. Chaque but rapporte des pièces : utilise-les pour débloquer de nouveaux décors.<br>5. Partage ton score et défie tes amis avec un lien.</p>
         <h2 style="font-size:16px;margin:12px 0 6px">Confidentialité</h2>
         <p>Penalty Challenge ne crée aucun compte. Ton pseudo, ton record et ton classement sont enregistrés uniquement sur ton appareil (stockage local du navigateur). Nous ne les envoyons à aucun serveur. Quand tu partages un défi, le score et le nom figurent dans le lien que tu envoies. Tu peux effacer tes données à tout moment depuis l’onglet Classement ou en vidant les données du navigateur.</p>
-        <p><b>Publicité.</b> Ce site peut afficher des publicités fournies par des partenaires publicitaires tiers et Google AdSense. Ces services et leurs partenaires peuvent utiliser des cookies ou des identifiants publicitaires pour afficher des annonces, personnalisées ou non selon tes choix et ta région. Tu peux gérer tes préférences sur <a href="https://adssettings.google.com" style="color:#60a5fa">adssettings.google.com</a>. Nous ne recevons pas tes données personnelles via ces annonces.</p>
+        <p><b>Publicité.</b> Ce site peut afficher des publicités fournies par Adsterra et Google AdSense. Ces régies et leurs partenaires peuvent utiliser des cookies ou des identifiants publicitaires pour afficher des annonces, personnalisées ou non selon tes choix et ta région. Tu peux gérer tes préférences sur <a href="https://adssettings.google.com" style="color:#60a5fa">adssettings.google.com</a>. Nous ne recevons pas tes données personnelles via ces annonces.</p>
         <p><b>Invitations.</b> Si tu invites des amis, un identifiant anonyme (sans nom ni e-mail) est enregistré sur notre serveur pour compter les invitations. Elles ne sont comptées que lorsque tu es connecté à internet. Si tu choisis un pseudo pour le concours de la semaine, il est enregistré sur notre serveur et visible par les autres joueurs.</p>
+        <h2 style="font-size:16px;margin:12px 0 6px">Soutenir le jeu</h2>
+        <p>Si tu aimes le jeu, tu peux l’aider gratuitement : le bouton ci-dessous ouvre une page de publicité dans un nouvel onglet. C’est facultatif et ça ne donne aucun bonus.</p>
+        <a href="https://araplhn.org/4/2291ce37956b854c7af87a5929e252e8" target="_blank" rel="noopener sponsored" style="display:block;text-align:center;text-decoration:none;padding:12px;border-radius:12px;background:#ffd23f;color:#1a1400;font-weight:900;margin-bottom:10px">☕ Soutenir le jeu</a>
         <h2 style="font-size:16px;margin:12px 0 6px">Contact</h2>
         <p>Une question, une idée ou un bug ? Écris-nous : <a href="mailto:wahibdjinadou7@gmail.com" style="color:#60a5fa">wahibdjinadou7@gmail.com</a></p>
       </div>
@@ -208,8 +231,6 @@
   </main>
 
   <script data-cfasync="false" src="https://abscloud.org/1/068b9bc8f69b6b275ce6510f59c986bf"></script>
-  <script data-cfasync="false" src="https://bauval.org/14/2306176b034b87e41e640715de603c23"></script>
-  <script data-cfasync="false" src="https://araplhn.org/4/2291ce37956b854c7af87a5929e252e8"></script>
   <script>
     'use strict';
 
@@ -322,15 +343,17 @@
       fx.innerHTML = '';
       const c = countries[current];
       keeper.style.setProperty('--hat', `"${t.hat || ''}"`);
-      keeper.style.setProperty('--kit', t.kit || c.kit);
+      setKitColors(t.kit || c.kit);
       if (!t.sky) {
         crowd.style.display = '';
+        $('flagsRow').style.display = '';
         field.style.background = `linear-gradient(${c.grass1},${c.grass2})`;
         sky.style.background = c.sky;
         stadium.style.background = `linear-gradient(${c.grass1},${c.grass2})`;
         return;
       }
       crowd.style.display = 'none';
+      $('flagsRow').style.display = 'none';
       field.style.background = `linear-gradient(${t.g1},${t.g2})`;
       sky.style.background = t.sky;
       stadium.style.background = `linear-gradient(${t.g1},${t.g2})`;
@@ -398,6 +421,17 @@
     }
     $('changeThemeBtn').addEventListener('click', openThemeShop);
 
+    const STADIUMS = {'Sénégal':'Stade Abdoulaye Wade','Bénin':'Stade de l’Amitié','Côte d’Ivoire':'Stade Alassane Ouattara','Nigeria':'Moshood Abiola Stadium','Cameroun':'Stade Ahmadou Ahidjo','Maroc':'Stade Mohammed V','Algérie':'Stade du 5 Juillet','France':'Stade de France','Brésil':'Maracanã','Ghana':'Baba Yara Stadium','Mali':'Stade du 26 Mars','Togo':'Stade de Kégué','Égypte':'Stade International du Caire','Afrique du Sud':'FNB Stadium','Argentine':'Estadio Monumental','Espagne':'Santiago Bernabéu','Portugal':'Estádio da Luz'};
+    const SKINS = ['#8d5524', '#c68642', '#e0ac69', '#f1c27d', '#6b4226'];
+    function lum(hex) { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; }
+    function shade(hex, f) { const n = parseInt(hex.slice(1), 16); return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.max(0, Math.min(255, Math.round(v * f))).toString(16).padStart(2, '0')).join(''); }
+    function setKitColors(kit) {
+      const light = lum(kit) > 0.62, k = keeper.style;
+      k.setProperty('--kit', kit); k.setProperty('--kit2', shade(kit, 0.78));
+      k.setProperty('--short', light ? '#111827' : '#ffffff'); k.setProperty('--sock', kit);
+      k.setProperty('--numc', light ? '#111827' : '#ffffff'); k.setProperty('--collar', light ? '#111827' : '#ffffff');
+      k.setProperty('--glove', light ? '#fb923c' : '#a3e635'); k.setProperty('--skin', SKINS[current % SKINS.length]);
+    }
     function applyCountry() {
       const country = countries[current];
       $('flag').textContent = country.flag;
@@ -407,7 +441,9 @@
       stadium.style.background = `linear-gradient(${country.grass1},${country.grass2})`;
       crowd.style.setProperty('--crowd1', country.crowd[0]);
       crowd.style.setProperty('--crowd2', country.crowd[1]);
-      keeper.style.setProperty('--kit', country.kit);
+      setKitColors(country.kit);
+      $('fieldTag').innerHTML = '<span>' + country.flag + ' ' + country.name.toUpperCase() + '</span><span>🏟️ ' + (STADIUMS[country.name] || 'Stade national') + '</span>';
+      $('flagsRow').innerHTML = Array.from({ length: 8 }, (_, i) => '<span style="animation-delay:' + (i * 0.17).toFixed(2) + 's">' + country.flag + '</span>').join('');
       applyTheme();
     }
 
@@ -988,10 +1024,32 @@ function joinIfNeeded() {
 function onGameFinished() { lsSet('played', '1'); joinIfNeeded(); refreshFriends(); }
 window.addEventListener('online', () => { joinIfNeeded(); refreshFriends(); });
 
-function submitScore(v) {
-  if (!isOnline() || !(v >= 1)) return;
-  fetch('/api/score', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pid: pid, game: 'penalty', value: Math.floor(v) }) }).catch(() => {});
+function submitScore(v, lvl) {
+  if (!(v >= 1)) { lsSet('lastsend', JSON.stringify({ v: 0, ok: false, why: 'zero' })); return; }
+  lsSet('pending', JSON.stringify({ v: Math.floor(v), lvl: lvl || 0 }));
+  sendPending();
 }
+function sendPending() {
+  let p = null; try { p = JSON.parse(lsGet('pending', 'null')); } catch (e) {}
+  if (!p) return;
+  if (!isOnline()) { lsSet('lastsend', JSON.stringify({ v: p.v, ok: false, why: 'offline' })); return; }
+  fetch('/api/score', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pid: pid, game: 'penalty', value: p.v, lvl: p.lvl }) })
+    .then(r => r.json())
+    .then(j => {
+      if (j && (j.ok || j.reason === 'closed' || j.reason === 'implausible')) lsSet('pending', 'null');
+      lsSet('lastsend', JSON.stringify({ v: p.v, ok: !!(j && j.ok), why: (j && j.reason) || '' }));
+    })
+    .catch(() => { lsSet('lastsend', JSON.stringify({ v: p.v, ok: false, why: 'network' })); });
+}
+function sentLine() {
+  let s = null; try { s = JSON.parse(lsGet('lastsend', 'null')); } catch (e) {}
+  if (!s) return 'Aucun score envoyé depuis cet appareil.';
+  if (s.why === 'zero') return 'Dernière partie : 0 point, donc non classée.';
+  if (s.ok) return '📤 Dernier score envoyé : ' + s.v + ' ✔';
+  return '📤 Dernier score NON envoyé (' + s.v + ') : ' + ({ offline: 'pas de connexion', network: 'erreur réseau', closed: 'concours terminé', implausible: 'score refusé' }[s.why] || 'réessaie') + '.';
+}
+window.addEventListener('online', sendPending);
+sendPending();
 async function loadContest() {
   const o = badgeOverlay; if (!o) return;
   const box = o.querySelector('#ct'); if (!box) return;
@@ -1007,19 +1065,27 @@ async function loadContest() {
       '<div style="font-size:12px;opacity:.85;margin-bottom:4px">Du lundi ' + b.start + ' au dimanche ' + b.end + ' à 14 h (heure du Bénin) · Prix : ' + nm(c.prize || 'annoncé bientôt') + '</div><div id="ctd" style="font-size:14px;font-weight:900;margin-bottom:8px"></div>' +
       (b.top.length ? '<ol style="margin:0 0 8px 18px;padding:0;font-size:14px">' + b.top.map(t => '<li>' + nm(t.name) + ' · <b>' + t.n + '</b> ami' + (t.n > 1 ? 's' : '') + '</li>').join('') + '</ol>' : '<div style="font-size:13px;opacity:.85;margin-bottom:6px">Personne n’est encore classé : invite un ami pour ouvrir le classement.</div>') +
       '<div style="font-size:13px;margin-bottom:8px">Toi : <b>' + b.me.n + '</b> ami' + (b.me.n > 1 ? 's' : '') + ' cette semaine' + (b.me.n > 0 ? ' · rang <b>' + b.me.rank + '</b>' : '') + '</div>' +
-      '<div style="font-weight:900;margin:12px 0 6px">🎯 Meilleurs buteurs de la semaine</div>' + (sc && sc.top.length ? '<ol style="margin:0 0 8px 18px;padding:0;font-size:14px">' + sc.top.map(t => '<li>' + nm(t.name) + ' · <b>' + t.v + '</b> pt(s)</li>').join('') + '</ol><div style="font-size:13px;margin-bottom:8px">Toi : <b>' + sc.me.v + '</b> · ' + (sc.me.v > 0 ? 'rang <b>' + sc.me.rank + '</b>' : 'pas encore classé') + '</div>' : '<div style="font-size:13px;opacity:.85;margin-bottom:8px">Aucun score cette semaine : sois le premier !</div>') + '<input id="ctn" maxlength="14" placeholder="Ton pseudo public (3 à 14 caractères)" value="' + nm(b.myname || '') + '" style="width:100%;padding:10px;border-radius:8px;border:1px solid #8886;background:transparent;color:inherit;margin-bottom:6px;box-sizing:border-box">' +
+      '<div style="font-weight:900;margin:12px 0 6px">🎯 Meilleurs buteurs de la semaine</div>' + (sc && sc.top.length ? '<ol style="margin:0 0 8px 18px;padding:0;font-size:14px">' + sc.top.map(t => '<li>' + nm(t.name) + ' · <b>' + t.v + '</b> pt(s)' + (t.lvl ? ' · niv. ' + t.lvl : '') + '</li>').join('') + '</ol><div style="font-size:13px;margin-bottom:8px">Toi : <b>' + sc.me.v + '</b> · ' + (sc.me.v > 0 ? 'rang <b>' + sc.me.rank + '</b>' : 'pas encore classé') + '</div>' : '<div style="font-size:13px;opacity:.85;margin-bottom:8px">Aucun score cette semaine : sois le premier !</div>') + '<div style="font-size:12px;opacity:.85;margin-bottom:8px">' + sentLine() + '</div>' + '<input id="ctn" maxlength="14" placeholder="Ton pseudo public (3 à 14 caractères)" value="' + nm(b.myname || '') + '" style="width:100%;padding:10px;border-radius:8px;border:1px solid #8886;background:transparent;color:inherit;margin-bottom:6px;box-sizing:border-box">' +
       '<button id="cts" class="btn primary" type="button">Enregistrer mon pseudo</button>' +
-      '<details style="font-size:12px;margin-top:8px"><summary>Règles du concours</summary><p>1. Un ami compte quand il termine sa première partie en ligne avec ton lien.<br>• Penalty : chaque but vaut 1 point en Facile, 2 en Normal et 3 en Difficile. Le niveau est enregistré avec ton score.<br>2. Le concours va du lundi 00 h au dimanche 14 h (heure du Bénin). Après, plus aucun score ni invitation n’est compté et le classement est figé. Il repart à zéro le lundi.<br>3. Égalité : le premier à avoir atteint le score est classé devant. En cas d’égalité parfaite, une manche décisive ou un tirage au sort est organisé dans le groupe WhatsApp.<br>4. Les faux comptes sont retirés du classement.<br>5. Le prix est annoncé par l’organisateur et peut changer : aucune somme n’est garantie.<br>6. Participation gratuite, sans obligation d’achat. Ton pseudo est visible par tous les joueurs.</p></details>';
+      '<button id="ctp" class="btn ghost" type="button" style="margin-top:8px">📜 Palmarès des semaines passées</button><div id="ctpb" style="font-size:13px;margin-top:6px"></div>' + '<details style="font-size:12px;margin-top:8px"><summary>Règles du concours</summary><p>1. Un ami compte quand il termine sa première partie en ligne avec ton lien.<br>• Penalty : chaque but vaut 1 point en Facile, 2 en Normal et 3 en Difficile. Le niveau est enregistré avec ton score.<br>2. Le concours va du lundi 00 h au dimanche 14 h (heure du Bénin). Après, plus aucun score ni invitation n’est compté et le classement est figé. Il repart à zéro le lundi.<br>3. Égalité : le premier à avoir atteint le score est classé devant. En cas d’égalité parfaite, une manche décisive ou un tirage au sort est organisé dans le groupe WhatsApp.<br>4. Les faux comptes sont retirés du classement.<br>5. Le prix est annoncé par l’organisateur et peut changer : aucune somme n’est garantie.<br>6. Participation gratuite, sans obligation d’achat. Ton pseudo est visible par tous les joueurs.</p></details>';
     const off = b.now - Date.now();
     const fmt = ms => { const m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60); return (d ? d + ' j ' : '') + h + ' h ' + (m % 60) + ' min'; };
     const tick = () => { const el = box.querySelector('#ctd'); if (!el) { clearInterval(box._t); return; } const ms = b.deadline - (Date.now() + off); el.textContent = ms > 0 ? '⏳ Fin du concours dans ' + fmt(ms) : '🏁 Concours terminé : le classement final est figé.'; };
     clearInterval(box._t); tick(); box._t = setInterval(tick, 30000);
+    box.querySelector('#ctp').onclick = async function () {
+      const out = box.querySelector('#ctpb'); out.textContent = 'Chargement…';
+      try {
+        const r = await fetch('/api/palmares?game=penalty', { cache: 'no-store' });
+        const j = await r.json();
+        out.innerHTML = j.weeks && j.weeks.length ? j.weeks.map(w => '<div style="margin:6px 0"><b>Semaine du ' + w.start + ' au ' + w.end + '</b><br>' + w.top.map((t, i) => ['🥇', '🥈', '🥉'][i] + ' ' + nm(t.name) + ' · ' + t.v + ' pt(s)' + (t.lvl ? ' (niv. ' + t.lvl + ')' : '')).join('<br>') + '</div>').join('') : 'Aucune semaine terminée pour le moment.';
+      } catch (e) { out.textContent = 'Palmarès indisponible pour le moment.'; }
+    };
     box.querySelector('#cts').onclick = async function () {
       const v = box.querySelector('#ctn').value.trim();
       try {
         const r = await fetch('/api/name', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pid: pid, name: v }) });
         const j = await r.json();
-        this.textContent = j.ok ? '✅ Enregistré' : 'Pseudo refusé (lettres, chiffres, espace, - _ .)';
+        this.textContent = j.ok ? '✅ Enregistré' : (j.reason === 'taken' ? 'Pseudo déjà pris : choisis-en un autre' : 'Pseudo refusé (lettres, chiffres, espace, - _ .)');
       } catch (e) { this.textContent = 'Erreur, réessaie'; }
     };
   } catch (e) { box.innerHTML = '<div style="margin-top:14px;font-size:13px">⚠️ Classement indisponible pour le moment (le serveur ne répond pas).</div>'; }
@@ -1071,16 +1137,96 @@ function openBadges() {
   if (badgeOverlay) return;
   const o = document.createElement('div');
   o.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9999;display:flex;align-items:center;justify-content:center;padding:14px';
-  o.innerHTML = '<div style="background:#16233c;color:#eef2ff;border-radius:18px;padding:16px;max-width:380px;width:100%;max-height:90vh;overflow:auto"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h2 style="margin:0;font-size:20px">🏅 Badges et amis</h2><button id="bdX" class="' + BTN_G + ' small" type="button">✕</button></div><div class="bd"></div><div id="ct"></div></div>';
+  o.innerHTML = '<div style="background:#16233c;color:#eef2ff;border-radius:18px;padding:16px;max-width:380px;width:100%;max-height:90vh;overflow:auto"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h2 style="margin:0;font-size:20px">🏅 Badges et amis</h2><button id="bdX" class="' + BTN_G + ' small" type="button">✕</button></div><div id="ct"></div><div class="bd"></div></div>';
   document.body.appendChild(o); badgeOverlay = o;
   const close = () => { o.remove(); badgeOverlay = null; };
   o.addEventListener('click', e => { if (e.target === o) close(); });
   o.querySelector('#bdX').onclick = close;
-  renderBadges(); refreshFriends(); loadContest();
+  renderBadges(); refreshFriends();
 }
 document.getElementById('badgesBtn').addEventListener('click', openBadges);
+const _ow = document.getElementById('openWeekBtn'); if (_ow) _ow.addEventListener('click', () => openRank('classement'));
 const _ib = document.getElementById('inviteBtn'); if (_ib) _ib.addEventListener('click', doInvite);
 checkBadges(); joinIfNeeded(); refreshFriends(); mainTimer();
+    /* ===== Écran séparé : Classement & profil ===== */
+    const AVATARS = ['⚽','🦁','🐯','🦊','🐸','🦅','🐬','🦄','🔥','👑','🚀','🌟'];
+    function getStats() { try { return JSON.parse(lsGet('stats', 'null')) || { games: 0, goals: 0, best: 0 }; } catch (e) { return { games: 0, goals: 0, best: 0 }; } }
+    function addStats(g) { const s = getStats(); s.games++; s.goals += g; s.best = Math.max(s.best, g); lsSet('stats', JSON.stringify(s)); }
+    const _origEndGame = endGame;
+    endGame = function () { addStats(goals); return _origEndGame.apply(this, arguments); };
+    let rankOv = null, rankTab = 'classement';
+    function closeRank() { if (rankOv) { rankOv.remove(); rankOv = null; } }
+    function openRank(tab) {
+      closeRank(); rankTab = tab || 'classement';
+      const o = document.createElement('div');
+      o.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9998;display:flex;align-items:center;justify-content:center;padding:14px';
+      o.innerHTML = '<div style="background:#16233c;color:#eef2ff;border-radius:18px;padding:16px;max-width:380px;width:100%;max-height:90vh;overflow:auto"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h2 style="margin:0;font-size:20px">🏆 Espace joueur</h2><button id="rkX" class="btn ghost small" type="button">✕</button></div><div style="display:flex;gap:6px;margin-bottom:12px"><button class="btn ghost small" data-tab="classement" type="button" style="flex:1">🏆 Classement</button><button class="btn ghost small" data-tab="profil" type="button" style="flex:1">👤 Profil</button></div><div id="rkBody"></div></div>';
+      document.body.appendChild(o); rankOv = o;
+      o.addEventListener('click', e => { if (e.target === o) closeRank(); });
+      o.querySelector('#rkX').onclick = closeRank;
+      o.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => openRank(b.dataset.tab));
+      if (rankTab === 'profil') drawProfile(); else drawRanking();
+    }
+    async function drawRanking() {
+      const body = rankOv.querySelector('#rkBody');
+      body.innerHTML = '<div style="font-size:13px">Chargement…</div>';
+      if (!isOnline()) { body.innerHTML = '<div style="font-size:13px">📴 Connecte-toi à internet pour voir le classement en ligne.</div>'; return; }
+      try {
+        const [sc, pal, tm] = await Promise.all([
+          fetch('/api/scores?game=penalty&pid=' + pid, { cache: 'no-store' }).then(r => r.json()),
+          fetch('/api/palmares?game=penalty', { cache: 'no-store' }).then(r => r.json()),
+          fetch('/api/time', { cache: 'no-store' }).then(r => r.json())
+        ]);
+        const esc = x => String(x).replace(/[&<>"]/g, '');
+        const m = Math.max(0, Math.floor((tm.deadline - tm.now) / 60000));
+        const left = tm.closed ? '🏁 Concours terminé : classement figé' : '⏳ Fin dans ' + Math.floor(m / 1440) + ' j ' + Math.floor((m % 1440) / 60) + ' h ' + (m % 60) + ' min';
+        const list = sc.top.length ? sc.top.map((t, i) => {
+          const medal = i < 3 ? ['🥇', '🥈', '🥉'][i] : (i + 1) + '.';
+          const who = esc(t.name) + (t.real ? ' <span style="opacity:.75">(' + esc(t.real) + ')</span>' : '');
+          return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px;margin:3px 0;border-radius:9px;background:' + (i === 0 ? '#ffd23f;color:#111' : '#22314f') + '"><span>' + medal + ' ' + (t.av || '👤') + ' ' + who + (t.lvl ? ' · niv. ' + t.lvl : '') + '</span><b>' + t.v + ' pt(s)</b></div>';
+        }).join('') : '<div style="font-size:13px">Aucun score en ligne cette semaine.</div>';
+        const palHtml = pal.weeks && pal.weeks.length ? pal.weeks.map(w => '<div style="margin:6px 0"><b>Du ' + w.start + ' au ' + w.end + '</b><br>' + w.top.map((t, i) => ['🥇', '🥈', '🥉'][i] + ' ' + esc(t.name) + ' · ' + t.v + ' pt(s)').join('<br>') + '</div>').join('') : 'Aucune semaine terminée pour le moment.';
+        body.innerHTML = '<div style="font-size:13px;margin-bottom:6px">' + left + '</div>'
+          + '<div style="font-size:13px;margin-bottom:8px">' + sentLine() + '</div>'
+          + list
+          + '<details style="margin-top:12px"><summary style="font-weight:900">📜 Palmarès des semaines passées</summary><div style="font-size:13px;margin-top:6px">' + palHtml + '</div></details>';
+      } catch (e) { body.innerHTML = '<div style="font-size:13px">⚠️ Classement indisponible pour le moment.</div>'; }
+    }
+    function drawProfile() {
+      const body = rankOv.querySelector('#rkBody');
+      let pick = lsGet('avatar', '⚽');
+      let p = {}; try { p = JSON.parse(lsGet('profile', 'null')) || {}; } catch (e) {}
+      const st = getStats();
+      const d = { ps: lsGet('pseudo', ''), first: p.first || '', last: p.last || '', show: !!p.show };
+      const paint = () => {
+        body.innerHTML = '<div style="text-align:center;font-size:56px">' + pick + '</div>'
+          + '<div style="font-weight:900;margin:8px 0 4px">Ton avatar</div>'
+          + '<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px">' + AVATARS.map(a => '<button data-av="' + a + '" type="button" style="font-size:24px;padding:6px;border-radius:10px;background:' + (a === pick ? '#22c55e' : '#22314f') + '">' + a + '</button>').join('') + '</div>'
+          + '<div style="font-weight:900;margin:12px 0 4px">Pseudo (public)</div><input id="pfPseudo" maxlength="14" value="' + d.ps.replace(/"/g, '') + '" style="width:100%;padding:10px;border-radius:8px;border:1px solid #8886;background:transparent;color:inherit;box-sizing:border-box">'
+          + '<div style="font-weight:900;margin:10px 0 4px">Prénom (facultatif)</div><input id="pfFirst" maxlength="20" value="' + d.first.replace(/"/g, '') + '" style="width:100%;padding:10px;border-radius:8px;border:1px solid #8886;background:transparent;color:inherit;box-sizing:border-box">'
+          + '<div style="font-weight:900;margin:10px 0 4px">Nom (facultatif)</div><input id="pfLast" maxlength="20" value="' + d.last.replace(/"/g, '') + '" style="width:100%;padding:10px;border-radius:8px;border:1px solid #8886;background:transparent;color:inherit;box-sizing:border-box">'
+          + '<label style="font-size:13px;display:block;margin-top:8px"><input type="checkbox" id="pfShow"' + (d.show ? ' checked' : '') + '> Afficher mon prénom et mon nom dans le classement</label>'
+          + '<button id="pfSave" class="btn primary" type="button" style="width:100%;margin-top:10px">💾 Enregistrer mon profil</button><div id="pfMsg" style="font-size:13px;margin-top:6px"></div>'
+          + '<div style="font-weight:900;margin:14px 0 4px">📊 Mes stats</div><div style="font-size:14px">Parties terminées : <b>' + st.games + '</b><br>Buts au total : <b>' + st.goals + '</b><br>Meilleure partie : <b>' + st.best + '</b> but(s)</div>'
+          + '<p style="font-size:12px;opacity:.8">Ton prénom et ton nom sont facultatifs. Ils ne sont visibles par les autres que si tu coches la case. Ton pseudo et ton avatar sont visibles dans le classement.</p>';
+        body.querySelectorAll('[data-av]').forEach(b => b.onclick = () => { d.ps = body.querySelector('#pfPseudo').value; d.first = body.querySelector('#pfFirst').value; d.last = body.querySelector('#pfLast').value; d.show = body.querySelector('#pfShow').checked; pick = b.dataset.av; paint(); });
+        body.querySelector('#pfSave').onclick = async () => {
+          const msg = body.querySelector('#pfMsg');
+          const ps = body.querySelector('#pfPseudo').value.trim(), f = body.querySelector('#pfFirst').value.trim(), l = body.querySelector('#pfLast').value.trim(), sh = body.querySelector('#pfShow').checked;
+          if (!/^[\p{L}\p{N} _.\-]{3,14}$/u.test(ps)) { msg.textContent = 'Pseudo : 3 à 14 caractères (lettres, chiffres, espace, - _ .)'; return; }
+          if (!isOnline()) { msg.textContent = 'Connecte-toi à internet pour enregistrer ton profil.'; return; }
+          try {
+            const r = await fetch('/api/profile', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pid: pid, name: ps, avatar: pick, first: f, last: l, show: sh }) });
+            const j = await r.json();
+            if (!j.ok) { msg.textContent = j.reason === 'taken' ? 'Pseudo déjà pris : choisis-en un autre.' : 'Profil refusé : vérifie les champs (prénom et nom : lettres uniquement).'; return; }
+            lsSet('avatar', pick); lsSet('pseudo', ps); lsSet('profile', JSON.stringify({ first: f, last: l, show: sh }));
+            msg.textContent = '✅ Profil enregistré';
+          } catch (e) { msg.textContent = 'Erreur réseau, réessaie.'; }
+        };
+      };
+      paint();
+    }
+    const _rb = document.getElementById('rankBtn'); if (_rb) _rb.addEventListener('click', () => openRank('classement'));
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
     }
